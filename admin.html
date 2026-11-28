@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--ink:#2b2620;--muted:#7a7064;--line:#e2d9c8;--cover:#d9c7a6;--bad:#a3331f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1{font:400 34px "Instrument Serif",serif;margin:0 0 4px}
+h2{font:400 24px "Instrument Serif",serif;margin:34px 0 10px}
+p.sub{color:var(--muted);margin:0 0 20px}
+section{background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:18px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;padding:10px 12px;border:1px solid #cfc4af;border-radius:8px;background:#fff;font:inherit;color:inherit}
+textarea{min-height:80px;resize:vertical}
+button{font:500 14px Inter,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+:is(a,button,input,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#status,#loginMsg{margin:12px 0 0;min-height:1.4em}
+.err{color:var(--bad)}
+.pv-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.pv{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff}
+.pv img{width:100%;aspect-ratio:1.414;object-fit:cover;border-radius:4px;display:block}
+.pv div{display:flex;gap:4px;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--muted)}
+.pv button{padding:2px 8px;font-size:13px}
+.item{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item img,.item .ph{width:104px;aspect-ratio:1.414;object-fit:cover;border-radius:6px;background:var(--cover);flex:none}
+.item .info{flex:1;min-width:0}.item .info p{margin:2px 0;color:var(--muted);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (max-width:520px){.item{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+  <div class="row"><div><h1>Portfolio admin</h1><p class="sub">Add and delete portfolio projects.</p></div>
+  <button class="ghost" id="logout" hidden>Log out</button></div>
+
+  <section id="loginBox">
+    <form id="loginForm">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <p id="loginMsg" role="status"></p>
+      <button type="submit">Log in</button>
+    </form>
+  </section>
+
+  <div id="dash" hidden>
+    <h2>Add portfolio</h2>
+    <section>
+      <form id="addForm">
+        <label for="title">Project title</label><input id="title" type="text" maxlength="120" required>
+        <label for="desc">Description</label><textarea id="desc" maxlength="1000"></textarea>
+        <label for="files">Images (PNG, JPG or WebP, up to 10 MB each, each image becomes one book page)</label>
+        <input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+        <div class="pv-box" id="prevBox"></div>
+        <p id="status" role="status"></p>
+        <button type="submit" id="saveBtn">Save project</button>
+      </form>
+    </section>
+
+    <h2>Manage portfolio</h2>
+    <section id="list">Loading…</section>
+  </div>
+</main>
+<script src="./config.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>
